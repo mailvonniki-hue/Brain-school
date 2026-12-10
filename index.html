@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0c0f"><title>Brain Academy</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0c0f;--panel:#14161b;--panel2:#1b1e25;--line:#292d36;--muted:#9ba3b4;--text:#f3f5f8;--accent:#b8a4ff;--green:#8bd5a8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+button,input{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 14px;border-radius:12px}button:hover{border-color:var(--accent)}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+header{max-width:1050px;margin:auto;padding:22px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.logo{font-weight:750;letter-spacing:-.5px;font-size:19px}.logo span{color:var(--accent)}.tag{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:5px 9px;border-radius:20px}
+main{max-width:1050px;margin:0 auto;padding:28px 20px 70px}.hero{padding:28px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(130deg,#171923,#111318);margin-bottom:22px}
+.eyebrow{color:var(--accent);font-size:12px;text-transform:uppercase;letter-spacing:1.5px;font-weight:700}h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:10px 0}h2{font-size:21px;margin:0 0 14px}h3{font-size:16px;margin:0 0 7px}.muted{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px}.stat strong{font-size:25px;display:block}.stat small{color:var(--muted)}
+.tabs{display:flex;gap:8px;overflow:auto;margin:22px 0}.tabs button.active{background:var(--accent);color:#171320;border-color:var(--accent);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.subject{display:flex;gap:13px;align-items:flex-start}.emoji{font-size:26px}.subject p{margin:5px 0 12px;color:var(--muted);font-size:13px}.subject button{font-size:13px}
+.section{margin-top:28px}.lesson{display:grid;grid-template-columns:1fr auto;gap:15px;align-items:center}.pill{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:4px 8px;display:inline-block;margin-bottom:8px}
+.progress{height:8px;background:#282c35;border-radius:20px;overflow:hidden;margin-top:10px}.progress div{height:100%;background:var(--accent);width:0}
+.quizbox{max-width:720px}.question{padding:17px 0;border-bottom:1px solid var(--line)}.answers{display:grid;gap:8px;margin-top:12px}.answers button{text-align:left}.answers button.chosen{border-color:var(--accent);background:#29243a}.answers button.correct{border-color:var(--green)}.answers button.wrong{border-color:#e58b8b}
+.result{padding:18px;border:1px solid var(--line);background:var(--panel2);border-radius:14px;margin-top:18px}.grade{font-size:32px;font-weight:800;color:var(--accent)}
+.video{width:100%;aspect-ratio:16/9;border:0;border-radius:13px;background:#000}.video-links{display:grid;gap:10px}.video-links a{display:block;padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:30px 15px;border-top:1px solid var(--line)}
+.hidden{display:none!important}.wide{width:100%;margin-top:12px}.tiny{font-size:12px}.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+@media(max-width:650px){main{padding:20px 14px 50px}header{padding:17px 14px}.grid{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:21px}.hero{padding:21px}}
+</style>
+</head>
+<body>
+<header><div class="logo">brain<span>.</span>academy</div><div class="tag">KOSTENLOS · DEIN LERNPLATZ</div></header>
+<main>
+<section class="hero">
+ <div class="eyebrow">Dein persönlicher Lernbereich</div>
+ <h1>Werde jeden Tag<br>ein bisschen schlauer.</h1>
+ <p class="muted">Kurze Videos, verständliche Erklärungen und Tests, mit denen du deinen Fortschritt siehst.</p>
+ <div class="stats">
+  <div class="stat"><strong id="doneCount">0</strong><small>Tests abgeschlossen</small></div>
+  <div class="stat"><strong id="avgGrade">–</strong><small>Notendurchschnitt</small></div>
+  <div class="stat"><strong id="bestGrade">–</strong><small>Beste Note</small></div>
+ </div>
+</section>
+<nav class="tabs">
+ <button class="active" data-tab="home">Übersicht</button><button data-tab="learn">Lernen</button><button data-tab="tests">Prüfungen</button><button data-tab="progress">Fortschritt</button>
+</nav>
+<section id="home">
+ <div class="row"><h2>Deine Fächer</h2><span class="muted tiny">Wähle ein Thema zum Starten</span></div>
+ <div class="grid" id="subjects"></div>
+ <div class="section card">
+  <div class="eyebrow">Dein nächster Schritt</div><h2 style="margin-top:7px">Lernen statt nur scrollen.</h2>
+  <p class="muted">Schau dir eine kurze Lektion an und teste danach, was hängen geblieben ist. Deine Ergebnisse werden auf diesem Gerät gespeichert.</p>
+  <button onclick="showTab('learn')">Zur ersten Lektion →</button>
+ </div>
+</section>
+<section id="learn" class="hidden">
+ <h2>Lernbereich</h2><p class="muted">Kompakte Einstiege. Videos sind externe YouTube-Suchen, damit du passende und aktuelle Erklärungen findest.</p>
+ <div class="grid" id="lessons"></div>
+</section>
+<section id="tests" class="hidden">
+ <h2>Prüfungen</h2><p class="muted">Beantworte die Fragen. Am Ende bekommst du Punkte und eine Schulnote.</p>
+ <div class="card quizbox" id="quizArea"></div>
+</section>
+<section id="progress" class="hidden">
+ <h2>Dein Fortschritt</h2><div class="card">
+  <div class="row"><strong>Abgeschlossene Prüfungen</strong><strong id="progressCount">0</strong></div>
+  <div class="progress"><div id="progressBar"></div></div>
+  <p class="muted tiny">Deine Ergebnisse bleiben in diesem Browser gespeichert. Beim Löschen der Browserdaten können sie verloren gehen.</p>
+  <div id="history"></div>
+  <button class="wide" onclick="resetProgress()">Fortschritt zurücksetzen</button>
+ </div>
+</section>
+</main>
+<footer>Brain Academy · Eine kostenlose private Lernwebsite · Lerninhalte und Videos können sich ändern.</footer>
+<script>
+const subjects=[
+ {id:'allgemein',icon:'🌍',name:'Allgemeinwissen',desc:'Die Welt verstehen: spannende Grundlagen aus vielen Bereichen.'},
+ {id:'psychologie',icon:'🧠',name:'Psychologie',desc:'Wie Menschen denken, fühlen und Entscheidungen treffen.'},
+ {id:'geschichte',icon:'🏛️',name:'Geschichte',desc:'Ereignisse und Zusammenhänge, die unsere Welt geprägt haben.'},
+ {id:'finanzen',icon:'💶',name:'Finanzen',desc:'Geld, Sparen, Zinsen und wirtschaftliche Grundlagen.'},
+ {id:'wissenschaft',icon:'🔬',name:'Wissenschaft',desc:'Natur, Körper, Universum und wissenschaftliches Denken.'},
+ {id:'kommunikation',icon:'🗣️',name:'Kommunikation',desc:'Besser erklären, zuhören und argumentieren.'},
+ {id:'wirtschaft',icon:'📈',name:'Wirtschaft & Politik',desc:'Märkte, Staat und gesellschaftliche Entscheidungen.'},
+ {id:'englisch',icon:'🇬🇧',name:'Englisch',desc:'Wortschatz, Grammatik und praktische Anwendung.'}
+];
+const lessons=[
+ {subject:'Allgemeinwissen',title:'Wie funktioniert kritisches Denken?',time:'8–15 Min.',video:'kritisches Denken einfach erklärt deutsch',read:'Kritisches Denken bedeutet, Informationen nicht sofort zu glauben. Prüfe: Wer sagt das? Welche Belege gibt es? Gibt es andere Erklärungen? Unterscheide Fakten, Meinungen und Vermutungen.'},
+ {subject:'Psychologie',title:'Warum bilden wir Gewohnheiten?',time:'10–15 Min.',video:'Gewohnheiten Psychologie einfach erklärt deutsch',read:'Gewohnheiten entstehen durch Wiederholung. Ein Auslöser führt zu einem Verhalten, auf das eine Belohnung folgt. Kleine, konkrete Schritte machen neue Routinen leichter.'},
+ {subject:'Geschichte',title:'Die industrielle Revolution',time:'10–20 Min.',video:'industrielle Revolution kurz erklärt deutsch',read:'Im 18. und 19. Jahrhundert veränderten Maschinen, Fabriken und neue Energiequellen die Produktion. Viele Menschen zogen in Städte. Das brachte technischen Fortschritt, aber auch schwierige Arbeits- und Lebensbedingungen.'},
+ {subject:'Finanzen',title:'Zinseszins einfach erklärt',time:'5–12 Min.',video:'Zinseszins einfach erklärt deutsch',read:'Beim Zinseszins werden Zinsen wieder angelegt. Dadurch können später auch die bereits erhaltenen Zinsen weitere Zinsen erzeugen. Zeit und regelmäßiges Sparen spielen dabei eine wichtige Rolle.'},
+ {subject:'Wissenschaft',title:'Wie lernt das Gehirn?',time:'8–15 Min.',video:'Gehirn lernen Neuroplastizität einfach erklärt deutsch',read:'Das Gehirn kann sich durch Erfahrung verändern. Wiederholung, aktives Abrufen und ausreichender Schlaf unterstützen das Lernen. Nur etwas erneut zu lesen ist oft weniger wirksam, als es aus dem Gedächtnis zu erklären.'},
+ {subject:'Kommunikation',title:'Besser zuhören und argumentieren',time:'8–15 Min.',video:'besser kommunizieren aktiv zuhören argumentieren deutsch',read:'Gute Kommunikation beginnt mit Zuhören. Fasse die Aussage deines Gegenübers kurz zusammen, bevor du antwortest. Trenne bei Argumenten die Behauptung von den Belegen und Beispielen.'},
+ {subject:'Wirtschaft & Politik',title:'Angebot und Nachfrage',time:'8–15 Min.',video:'Angebot und Nachfrage einfach erklärt deutsch',read:'Wenn viele Menschen ein Produkt wollen und es knapp ist, steigt häufig der Preis. Gibt es viel Angebot und wenig Nachfrage, kann der Preis sinken. In der Realität beeinflussen weitere Faktoren den Markt.'},
+ {subject:'Englisch',title:'Everyday English: introducing yourself',time:'5–12 Min.',video:'English introductions beginner A1 lesson',read:'Useful phrases: “Hi, I’m …”, “Nice to meet you”, “Where are you from?” and “What do you do?”. Try saying a short introduction aloud. Englisch bleibt in diesem Fach bewusst die Lernsprache.'}
+];
+const quiz=[
+ {q:'Was ist ein guter erster Schritt beim Prüfen einer Behauptung?',a:['Sie sofort teilen','Nach Quelle und Belegen fragen','Nur auf die Überschrift achten'],c:1},
+ {q:'Was beschreibt eine Gewohnheit am besten?',a:['Auslöser, Verhalten und Belohnung','Zufall ohne Wiederholung','Eine Fähigkeit, die man nicht ändern kann'],c:0},
+ {q:'Was veränderte die industrielle Revolution besonders?',a:['Die Erfindung der Schrift','Maschinen und Fabrikproduktion','Die Einführung des Internets'],c:1},
+ {q:'Was bedeutet Zinseszins?',a:['Zinsen werden wieder mitverzinst','Man zahlt nie Gebühren','Der Zinssatz bleibt immer gleich'],c:0},
+ {q:'Was unterstützt das Lernen?',a:['Nur passives Lesen','Schlaf und aktives Wiederholen','Alles gleichzeitig lernen'],c:1},
+ {q:'Was ist aktives Zuhören?',a:['Währenddessen aufs Handy schauen','Die andere Person unterbrechen','Aufmerksam zuhören und Inhalte zusammenfassen'],c:2},
+ {q:'Was passiert häufig, wenn Nachfrage steigt und Angebot knapp bleibt?',a:['Der Preis kann steigen','Der Preis muss auf null fallen','Das Angebot verschwindet immer'],c:0},
+ {q:'Welche Formulierung ist eine höfliche englische Vorstellung?',a:['Nice to meet you','I am agree you','How old are you name'],c:0}
+];
+let selected={},submitted=false;
+function getHistory(){try{return JSON.parse(localStorage.getItem('ba_history')||'[]')}catch(e){return []}}
+function saveHistory(h){localStorage.setItem('ba_history',JSON.stringify(h))}
+function gradeFor(p){return p>=92?1:p>=81?2:p>=67?3:p>=50?4:p>=30?5:6}
+function renderStats(){let h=getHistory();document.getElementById('doneCount').textContent=h.length;document.getElementById('progressCount').textContent=h.length;let avg=h.length?(h.reduce((s,x)=>s+x.grade,0)/h.length).toFixed(1).replace('.',','):'–';document.getElementById('avgGrade').textContent=avg;document.getElementById('bestGrade').textContent=h.length?Math.min(...h.map(x=>x.grade)):'–';document.getElementById('progressBar').style.width=Math.min(100,h.length/10*100)+'%';document.getElementById('history').innerHTML=h.length?'<h3 style="margin-top:22px">Deine Ergebnisse</h3>'+h.slice().reverse().map(x=>`<div class="row" style="padding:10px 0;border-bottom:1px solid var(--line)"><span>${x.date} · ${x.points}%</span><strong>Note ${x.grade}</strong></div>`).join(''):'<p class="muted">Noch keine Prüfungen abgeschlossen. Starte deinen ersten Test!</p>'}
+function renderSubjects(){document.getElementById('subjects').innerHTML=subjects.map(s=>`<article class="card subject"><div class="emoji">${s.icon}</div><div><h3>${s.name}</h3><p>${s.desc}</p><button onclick="openSubject('${s.name}')">Themen ansehen</button></div></article>`).join('')}
+function renderLessons(filter=''){document.getElementById('lessons').innerHTML=lessons.filter(l=>!filter||l.subject===filter).map((l,i)=>`<article class="card"><span class="pill">${l.subject} · ${l.time}</span><h3>${l.title}</h3><p class="muted tiny">${l.read}</p><div class="row" style="margin-top:13px"><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(l.video+' unter 30 minuten')}">▶ Videos ansehen</a><button onclick="markLesson('${l.title.replace(/'/g,"\\'")}')">Gelernt ✓</button></div></article>`).join('')}
+function openSubject(name){showTab('learn');renderLessons(name)}
+function markLesson(name){alert('Gut gemacht! „'+name+'“ als gelernt markiert. Deine Prüfungen findest du unter dem Tab „Prüfungen“.')}
+function renderQuiz(){document.getElementById('quizArea').innerHTML=quiz.map((q,i)=>`<div class="question"><strong>${i+1}. ${q.q}</strong><div class="answers">${q.a.map((a,j)=>`<button class="${selected[i]===j?'chosen':''}" ${submitted?'disabled':''} onclick="choose(${i},${j})">${String.fromCharCode(65+j)} · ${a}</button>`).join('')}</div>${submitted?`<p class="tiny" style="color:${selected[i]===q.c?'var(--green)':'#e58b8b'}">${selected[i]===q.c?'Richtig!':'Richtige Antwort: '+q.a[q.c]}</p>`:''}</div>`).join('')+(submitted?`<div class="result"><div class="eyebrow">Prüfung abgeschlossen</div><div class="grade">Note ${gradeFor(Math.round(quiz.filter((q,i)=>selected[i]===q.c).length/quiz.length*100))}</div><strong>${quiz.filter((q,i)=>selected[i]===q.c).length} von ${quiz.length} richtig · ${Math.round(quiz.filter((q,i)=>selected[i]===q.c).length/quiz.length*100)}%</strong><p class="muted tiny">Notenschlüssel: 92–100 % = 1 · 81–91 % = 2 · 67–80 % = 3 · 50–66 % = 4 · 30–49 % = 5 · darunter = 6.</p><button onclick="resetQuiz()">Prüfung wiederholen</button></div>`:`<button class="wide" ${Object.keys(selected).length!==quiz.length?'disabled':''} onclick="submitQuiz()">Prüfung abgeben (${Object.keys(selected).length}/${quiz.length})</button>`) }
+function choose(i,j){if(submitted)return;selected[i]=j;renderQuiz()}
+function submitQuiz(){if(Object.keys(selected).length!==quiz.length)return;submitted=true;let points=Math.round(quiz.filter((q,i)=>selected[i]===q.c).length/quiz.length*100);let grade=gradeFor(points);let h=getHistory();h.push({date:new Date().toLocaleDateString('de-DE'),points,grade});saveHistory(h);renderQuiz();renderStats()}
+function resetQuiz(){selected={};submitted=false;renderQuiz()}
+function resetProgress(){if(confirm('Möchtest du wirklich alle gespeicherten Prüfungsergebnisse löschen?')){localStorage.removeItem('ba_history');renderStats()}}
+function showTab(tab){document.querySelectorAll('main>section[id]').forEach(s=>s.classList.toggle('hidden',s.id!==tab));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));if(tab==='progress')renderStats();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+renderSubjects();renderLessons();renderQuiz();renderStats();
+</script>
+</body></html>
